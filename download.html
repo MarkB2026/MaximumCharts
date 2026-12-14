@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maximum Charts — Download</title>
+<title>Maximum Charts — Free Basic Beta Download</title>
 <style>
-:root{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06111b;color:#f3f8ff;font:16px/1.6 Segoe UI,Arial,sans-serif}.panel{width:min(520px,calc(100% - 36px));padding:32px;border:1px solid #31566e;border-radius:16px;background:#0d2233;text-align:center;box-sizing:border-box}h1{margin:0 0 6px;font-size:27px}p{color:#b6cddd}.buttons{display:grid;gap:12px;margin:24px 0}.button{display:block;padding:14px;border-radius:9px;background:#11b5ff;color:#04121b;font-weight:800;text-decoration:none}.button.secondary{background:#1b3c52;color:#e7f6ff;border:1px solid #51809a}.small{font-size:13px}a{color:#91ddff}
+:root{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06111b;color:#f3f8ff;font:16px/1.6 Segoe UI,Arial,sans-serif}.panel{width:min(520px,calc(100% - 36px));padding:32px;border:1px solid #31566e;border-radius:16px;background:#0d2233;text-align:center;box-sizing:border-box}h1{margin:0 0 6px;font-size:27px}p{color:#b6cddd}.buttons{display:grid;gap:12px;margin:24px 0}.button{display:block;padding:14px;border-radius:9px;background:#11b5ff;color:#04121b;font-weight:800;text-decoration:none}.small{font-size:13px}a{color:#91ddff}.premium{border:1px solid #31566e;border-radius:10px;padding:16px;margin-top:24px}.premium strong{display:block}.premium p{margin:6px 0;font-size:14px}.status{color:#ffbf78;font-size:12px;font-weight:800;letter-spacing:1px}.release{color:#67d9b3;font-size:12px;font-weight:800;letter-spacing:1px}
 </style>
 </head>
-<body><main class="panel"><h1>Maximum Charts</h1><p id="status">Choose your Windows installer below.</p><div class="buttons">
- <a id="basic" class="button" href="https://github.com/MarkB2026/TraderRepository-Downloads/releases/download/maximumcharts-basic-v1.0.0/MaximumCharts_Basic_Beta_v1.0.0.4.exe">⬇ Download Basic Beta v1.0.0</a>
- <a id="premium" class="button secondary" href="https://github.com/MarkB2026/TraderRepository-Downloads/releases/download/maximumcharts-premium-v1.0.0/MaximumCharts_Premium_Beta_v1.0.0.2.exe">⬇ Download Premium Beta v1.0.0</a></div><p class="small">If the download does not begin, click the installer button above.</p><p class="small"><a href="https://maximumcharts.com/">← Return to Maximum Charts</a></p></main>
+<body><main class="panel"><div class="release">NOW RELEASED · FREE BASIC BETA</div><h1>Maximum Charts</h1><p>Unlimited indicators. Full pattern recognition. No subscriptions. No brokerage account required.</p><p id="status" role="status">Download your free Windows installer below.</p><div class="buttons">
+<a id="basic" class="button" href="https://github.com/MarkB2026/TraderRepository-Downloads/releases/download/maximumcharts-basic-v1.0.0/MaximumCharts_Free_Beta_v0.5.9.105.exe">⬇ Download FREE Basic Beta v0.5.9.105</a></div><p class="small" id="fallback">If the download does not begin, click the installer button above.</p><div class="premium"><span class="status">PRE-BETA · NOT YET AVAILABLE</span><strong>Maximum Charts Premium</strong><p>Add live trading with Interactive Brokers (IBKR).</p></div><p class="small">Basic includes all available charting and visual trade planning tools. Broker order execution is excluded.</p><p class="small"><a href="https://maximumcharts.com/">← Return to Maximum Charts</a></p></main>
 <script>
 (function(){
  const params=new URLSearchParams(window.location.search);
- const edition=(params.get('edition')||'basic').toLowerCase()==='premium'?'premium':'basic';
- const chosen=document.getElementById(edition);
- document.title='Maximum Charts '+(edition==='premium'?'Premium':'Basic')+' Download';
- document.getElementById('status').textContent='Preparing your '+(edition==='premium'?'Premium':'Basic')+' Windows installer…';
- chosen.classList.remove('secondary');
- document.getElementById(edition==='premium'?'basic':'premium').classList.add('secondary');
- // Navigate only after page renders so the manual download links remain usable.
+ const premium=(params.get('edition')||'basic').toLowerCase()==='premium'||(params.get('edition')||'').toLowerCase()==='platinum';
+ const chosen=document.getElementById('basic');
+ if(premium){
+  document.getElementById('status').textContent='Premium live trading is not yet available. You can download the Free Basic Beta below.';
+  document.getElementById('fallback').hidden=true;
+  return;
+ }
+ document.getElementById('status').textContent='Preparing your Free Basic Beta Windows installer…';
  window.addEventListener('load',function(){window.setTimeout(function(){window.location.assign(chosen.href)},350)});
 })();
 </script>
